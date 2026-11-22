@@ -4,16 +4,17 @@ This is my portfolio and blog made with [Astro](https://astro.build/) and [Tailw
 
 ### Useful commands
 
-- `pnpm dev` watch for changes and compile
-- `pnpm check` check for errors via TS/ESLint
-- `pnpm build` build the Astro static site
+- `bun dev` watch for changes and compile
+- `bun check` check for type errors
+- `bun fmt` format all files (`.astro` files use Prettier with `prettier-plugin-astro`)
+- `bun run build` build the Astro static site
 
 ## Resume/Portfolio
 
 First, run the development server:
 
 ```bash
-pnpm dev
+bun dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321) with your browser to see the result.

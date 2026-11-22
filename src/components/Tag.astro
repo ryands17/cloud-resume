@@ -4,7 +4,7 @@ import { type CollectionEntry, getEntry } from 'astro:content';
 
 interface Props {
   tag?: CollectionEntry<'tags'>;
-  slug?: CollectionEntry<'tags'>['slug'];
+  slug?: CollectionEntry<'tags'>['id'];
 }
 let { tag } = Astro.props;
 
@@ -12,7 +12,8 @@ if (!tag && Astro.props.slug) {
   tag = await getEntry('tags', Astro.props.slug);
 }
 
-const { slug, data } = tag!;
+if (!tag) throw new Error(`Tag "${Astro.props.slug}" not found`);
+const { id: slug, data } = tag;
 ---
 
 <Link

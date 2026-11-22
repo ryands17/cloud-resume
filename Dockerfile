@@ -11,7 +11,7 @@ RUN bun install --frozen-lockfile
 # copy source code
 COPY . .
 
-RUN bun run check && bun astro telemetry disable && bun run build
+RUN bun check && bun astro telemetry disable && bun run build
 
 FROM caddy:2.10.0-alpine
 

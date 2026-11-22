@@ -1,13 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 
-import { excludeDrafts } from '@/functions';
+import { excludeDrafts, sortByFilePath } from '@/functions';
 import PostLayout from '@/layouts/PostLayout.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', excludeDrafts);
+  const posts = await getCollection('blog', excludeDrafts).then(sortByFilePath);
   return posts.map((post, index) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post, next: posts[index + 1], prev: posts[index - 1] },
   }));
 }

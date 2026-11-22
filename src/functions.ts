@@ -19,6 +19,22 @@ export const sortBlogPosts = (
 };
 
 /**
+ * Sort blog posts by file path. This is the order that the legacy content
+ * collections API returned, and the previous/next links depend on it.
+ *
+ * @param posts Collection of blog posts
+ * @returns Collection of blog posts sorted by file path
+ */
+export const sortByFilePath = (
+  posts: CollectionEntry<'blog'>[],
+): CollectionEntry<'blog'>[] => {
+  const path = (post: CollectionEntry<'blog'>) => post.filePath ?? post.id;
+  return posts.sort((a, b) =>
+    path(a) < path(b) ? -1 : path(a) > path(b) ? 1 : 0,
+  );
+};
+
+/**
  * Exclude draft posts from the collection. If the site is built in production mode, draft posts are excluded by default.
  *
  * @param post Blog post

@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import type { GetStaticPathsOptions, Page } from 'astro';
 
 import { ITEMS_PER_PAGE } from '@/consts';
@@ -22,21 +22,23 @@ export async function getStaticPaths({
 
   return tags.flatMap((entry) => {
     const tagPosts = posts.filter((post) =>
-      post.data.tags.some(({ slug }) => slug === entry.slug),
+      post.data.tags.some(({ id }) => id === entry.id),
     );
     return paginate(tagPosts, {
       pageSize: ITEMS_PER_PAGE,
-      params: { slug: entry.slug },
+      params: { slug: entry.id },
       props: { entry },
     });
   });
 }
 
 const { page, entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 ---
 
-<!--<ListLayout title={entry.data.name} description={entry.data.description} page={page}>--><!--    <Content/>--><!--</ListLayout>-->
+<!--<ListLayout title={entry.data.name} description={entry.data.description} page={page}>-->
+<!--    <Content/>-->
+<!--</ListLayout>-->
 <ListWithTagsLayout
   title={entry.data.name}
   description={entry.data.description}

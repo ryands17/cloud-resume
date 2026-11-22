@@ -1,31 +1,33 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const authors = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/authors' }),
   schema: z.object({
     name: z.string(),
     avatar: z.string().optional(),
     occupation: z.string().optional(),
     company: z.string().optional(),
-    email: z.string().email(),
-    twitter: z.string().url().optional(),
-    linkedin: z.string().url().optional(),
-    github: z.string().url().optional(),
-    layout: z.string().url().optional(),
+    email: z.email(),
+    twitter: z.url().optional(),
+    linkedin: z.url().optional(),
+    github: z.url().optional(),
+    layout: z.url().optional(),
   }),
 });
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    tags: z.array(reference('tags')).default(['default']),
+    tags: z.array(reference('tags')).prefault(['default']),
     lastmod: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     summary: z.string().optional(),
     images: z.string().optional(),
-    authors: z.array(reference('authors')).default(['default']),
+    authors: z.array(reference('authors')).prefault(['default']),
     // TODO: Add support for tags-and-list layout
     layout: z.enum(['list', 'tags-and-list']).default('list'),
     bibliography: z.string().optional(),
@@ -34,7 +36,7 @@ const blog = defineCollection({
 });
 
 const tags = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/tags' }),
   schema: z.object({
     name: z.string(),
     description: z.string().optional().default(''),

@@ -11,14 +11,12 @@ const isInternalLink = stringifiedHref && stringifiedHref.startsWith('/');
 const isAnchorLink = stringifiedHref && stringifiedHref.startsWith('#');
 ---
 
-{
-  isInternalLink || isAnchorLink ? (
-    <a href={href} {...rest}>
-      <slot />
-    </a>
-  ) : (
-    <a target="_blank" rel="noopener noreferrer" href={href} {...rest}>
-      <slot />
-    </a>
-  )
-}
+{isInternalLink || isAnchorLink ? (
+  <a href={href} {...rest}>
+    <slot />
+  </a>
+) : (
+  <a target="_blank" rel="noopener noreferrer" href={href} {...rest}>
+    <slot />
+  </a>
+)}

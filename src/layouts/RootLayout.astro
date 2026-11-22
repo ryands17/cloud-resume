@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
@@ -14,11 +14,9 @@ const { title, description = '' } = Astro.props;
 ---
 
 <html lang={SITE_METADATA.language} class="scroll-smooth">
-  <ViewTransitions />
+  <ClientRouter />
   <BaseHead {title} {description} />
-  <body
-    class="bg-white text-black antialiased dark:bg-gray-950 dark:text-white"
-  >
+  <body class="bg-white text-black antialiased dark:bg-gray-950 dark:text-white">
     <SectionContainer>
       <div class="flex h-screen flex-col justify-between font-sans">
         <Header />
