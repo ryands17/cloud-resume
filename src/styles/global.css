@@ -1,6 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Apple Color Emoji', 'Segoe UI Symbol';
+  --color-primary-400: var(--color-pink-400);
+  --color-primary-500: var(--color-pink-500);
+  --color-primary-600: var(--color-pink-600);
+  --leading-11: 2.75rem;
+  --leading-12: 3rem;
+  --leading-13: 3.25rem;
+  --leading-14: 3.5rem;
+}
+
+.prose {
+  --tw-prose-links: var(--color-primary-500);
+  --tw-prose-code: var(--color-indigo-500);
+}
+
+.prose a {
+  color: var(--color-primary-500);
+}
+
+.prose a:hover {
+  color: var(--color-primary-600);
+}
+
+.prose a code {
+  color: var(--color-primary-400);
+}
+
+.prose :where(h1, h2) {
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+}
+
+.prose :where(h3) {
+  font-weight: 600;
+}
+
+.prose :where(code):not(pre code) {
+  color: var(--color-indigo-500);
+}
+
+.dark .prose {
+  --tw-prose-headings: var(--color-gray-100);
+}
+
+.dark .prose a {
+  color: var(--color-primary-500);
+}
+
+.dark .prose a:hover {
+  color: var(--color-primary-400);
+}
+
+.dark .prose a code {
+  color: var(--color-primary-400);
+}
 
 .task-list-item::before {
   @apply hidden;

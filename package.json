@@ -13,20 +13,19 @@
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.5",
     "@shoelace-style/shoelace": "2.20.1",
+    "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.12",
     "mdast-util-to-string": "4.0.0",
     "reading-time-estimator": "1.14.0",
     "sharp": "0.35.5",
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
     "@tailwindcss/forms": "0.5.11",
     "@tailwindcss/typography": "0.5.20",
-    "autoprefixer": "10.6.2",
     "lefthook": "2.2.2",
-    "postcss": "8.5.33",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2"
   },
